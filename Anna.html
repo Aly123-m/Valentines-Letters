@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna's Letter</title> <!-- Browser tab name -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background-color: #800020;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.screen.active { display: flex; }
+
+.title { font-size: 2.5rem; margin-bottom: 20px; font-family: 'Pacifico', cursive; color: white; }
+.subtitle { font-size: 1.5rem; margin-bottom: 30px; font-family: 'Arial', sans-serif; color: white; }
+
+.envelope {
+  font-size: 6rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.envelope:hover { transform: scale(1.2); }
+
+.letter-vintage {
+  background: #fff8f0;
+  padding: 50px 40px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 700px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  line-height: 1.8;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  position: relative;
+  text-align: left;
+  border: 6px solid #ff9ec5;
+  background-clip: padding-box;
+}
+
+.letter-vintage span { position: relative; z-index: 1; }
+
+.cannon-emoji {
+  position: absolute;
+  font-size: 3rem;
+  top: 50%;
+  z-index: 2;
+}
+
+.cannon-emoji.left { 
+  left: -60px; 
+  transform: translateY(-50%) scaleX(-1); /* flip horizontally */
+}
+
+.cannon-emoji.right { 
+  right: -60px; 
+  transform: translateY(-50%);
+}
+
+.back-btn {
+  margin-top: 30px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: none;
+  background-color: #800020;
+  color: white;
+  border-radius: 12px;
+  font-size: 1.1rem;
+}
+
+.heart {
+  position: absolute;
+  pointer-events: none;
+  font-size: 18px;
+  opacity: 1;
+  animation: shoot 2s forwards;
+  z-index: 1;
+}
+
+@keyframes shoot {
+  0% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; }
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Front Screen -->
+<div class="screen active" id="screen1">
+  <div class="title">Happy Valentine's Day!</div>
+  <div class="subtitle">Click the envelope for your letter</div>
+  <div class="envelope" id="envelope">✉️</div>
+</div>
+
+<!-- Letter Screen -->
+<div class="screen" id="screen2">
+  <div class="letter-vintage" id="letter">
+    <span>
+      Dear Anna,<br><br>
+      Happy Valentine’s Day! I just wanted to take a moment to tell you how much I appreciate having you as a friend. You always make life more fun, and I’m so grateful for all the laughs, support, and random adventures we share. Hope today brings you as much happiness as you bring to the people around you! ❤️<br><br>
+      Love,<br>
+      Alyssa
+    </span>
+    <div class="cannon-emoji left">🎉</div>
+    <div class="cannon-emoji right">🎉</div>
+  </div>
+  <button class="back-btn" onclick="goBack('screen1')">Back</button>
+</div>
+
+<script>
+const envelope = document.getElementById('envelope');
+const screen1 = document.getElementById('screen1');
+const screen2 = document.getElementById('screen2');
+const leftCannon = document.querySelector('.cannon-emoji.left');
+const rightCannon = document.querySelector('.cannon-emoji.right');
+const letter = document.getElementById('letter');
+
+function shootConfettiFrom(cannon) {
+  const count = 100; // 100 hearts per cannon
+  const rect = cannon.getBoundingClientRect();
+  const letterRect = letter.getBoundingClientRect();
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '❤️';
+    heart.style.left = (rect.left + rect.width/2) + 'px';
+    heart.style.top = (rect.top + rect.height/2) + 'px';
+
+    const x = (letterRect.left + Math.random() * letterRect.width) - (rect.left + rect.width/2);
+    const y = (letterRect.top + Math.random() * letterRect.height) - (rect.top + rect.height/2);
+
+    heart.style.setProperty('--x', x + 'px');
+    heart.style.setProperty('--y', y + 'px');
+    heart.style.fontSize = (12 + Math.random()*15) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+}
+
+envelope.addEventListener('click', () => {
+  screen1.classList.remove('active');
+  screen2.classList.add('active');
+  shootConfettiFrom(leftCannon);
+  shootConfettiFrom(rightCannon);
+});
+
+function goBack(screenId) {
+  screen1.classList.remove('active');
+  screen2.classList.remove('active');
+  document.getElementById(screenId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
